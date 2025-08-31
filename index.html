@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ShopPro | Home</title>
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+
+  <style>
+    /* ===== CSS START ===== */
+
+    /* Reset and basics */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      background: #fff;
+      color: #222;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    a {
+      text-decoration: none;
+      color: #007bff;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Dark mode */
+    body.dark-mode {
+      background-color: #121212;
+      color: #e0e0e0;
+    }
+
+    body.dark-mode a {
+      color: #66aaff;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+      background-color: #007bff;
+      color: #fff;
+      position: relative;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      user-select: none;
+    }
+
+    /* Navigation */
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    /* Nav links */
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1rem;
+    }
+
+    .nav-links li a {
+      color: #fff;
+      font-weight: 600;
+      padding: 0.5rem 0.75rem;
+      border-radius: 4px;
+      transition: background-color 0.2s;
+      display: block;
+    }
+
+    .nav-links li a.active,
+    .nav-links li a:hover {
+      background-color: rgba(255, 255, 255, 0.25);
+    }
+
+    /* Buttons */
+    .menu-btn,
+    #darkModeToggle {
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 1.5rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .menu-btn {
+      display: none; /* hidden on desktop */
+    }
+
+    /* Hero */
+    .hero {
+      background: #f0f8ff;
+      padding: 4rem 1rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero p {
+      font-size: 1.125rem;
+      margin-bottom: 1.5rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: #007bff;
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      border-radius: 25px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      user-select: none;
+    }
+
+    .btn:hover {
+      background-color: #0056b3;
+    }
+
+    .btn.small {
+      padding: 0.4rem 1rem;
+      font-size: 0.9rem;
+      border-radius: 20px;
+    }
+
+    /* Products Grid */
+    .products {
+      padding: 2rem 1rem;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .product-card {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 1rem;
+      text-align: center;
+      background-color: #fff;
+      transition: box-shadow 0.3s;
+    }
+
+    .product-card:hover {
+      box-shadow: 0 4px 8px rgb(0 0 0 / 0.1);
+    }
+
+    .product-card img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+    }
+
+    .product-card h3 {
+      margin-bottom: 0.5rem;
+      font-size: 1.25rem;
+    }
+
+    .product-card p {
+      color: #333;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    /* Categories */
+    .categories {
+      padding: 2rem 1rem;
+      background-color: #f9f9f9;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1rem;
+      justify-items: center;
+    }
+
+    .category-card {
+      background-color: #007bff;
+      padding: 1rem 1.5rem;
+      border-radius: 25px;
+      font-weight: 600;
+      color: white;
+      text-align: center;
+      width: 100%;
+      max-width: 200px;
+      transition: background-color 0.3s;
+    }
+
+    .category-card a {
+      color: inherit;
+    }
+
+    .category-card:hover {
+      background-color: #0056b3;
+    }
+
+    /* Testimonials */
+    .testimonials {
+      padding: 2rem 1rem;
+    }
+
+    .testimonials h2 {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .testimonial-card {
+      background-color: #007bff;
+      color: #fff;
+      border-radius: 10px;
+      padding: 1.5rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .testimonial-card p {
+      font-style: italic;
+      margin-bottom: 1rem;
+    }
+
+    .testimonial-card h4 {
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .testimonial-card img {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      position: absolute;
+      bottom: 1rem;
+      right: 1rem;
+    }
+
+    /* Contact */
+    .contact {
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+
+    .contact a.btn {
+      margin-top: 1rem;
+    }
+
+    /* Slideshow */
+    .slideshow-container {
+      max-width: 600px;
+      margin: 2rem auto 0;
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+    }
+
+    .slide {
+      display: none;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    .slide img {
+      width: 100%;
+      border-radius: 10px;
+      height: auto;
+    }
+
+    /* Newsletter */
+    .newsletter {
+      padding: 2rem 1rem;
+      background-color: #f0f8ff;
+      text-align: center;
+    }
+
+    .newsletter h2 {
+      margin-bottom: 1rem;
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    .newsletter-form {
+      margin-top: 1rem;
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .newsletter-form input[type="email"] {
+      padding: 0.75rem 1rem;
+      border: 1px solid #ddd;
+      border-radius: 25px;
+      width: 280px;
+      max-width: 100%;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .newsletter-form input[type="email"]:focus {
+      border-color: #007bff;
+    }
+
+    .newsletter-form button {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      background-color: #007bff;
+      color: white;
+      border-radius: 25px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .newsletter-form button:hover {
+      background-color: #0056b3;
+    }
+
+    /* Footer */
+    .footer {
+      background-color: #222;
+      color: #ddd;
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+
+    .footer a {
+      color: #ddd;
+      transition: color 0.3s;
+    }
+
+    .footer a:hover {
+      color: #007bff;
+    }
+
+    .footer .social-icons {
+      margin: 1rem 0;
+    }
+
+    .footer .social-icons a {
+      margin: 0 0.5rem;
+      font-size: 1.5rem;
+      color: #ddd;
+      transition: color 0.3s;
+    }
+
+    .footer .social-icons a:hover {
+      color: #007bff;
+    }
+
+    /* Responsive Styles */
+
+    /* Mobile: hide nav links by default, show hamburger */
+    @media (max-width: 768px) {
+      .nav-links {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        background-color: #007bff;
+        flex-direction: column;
+        width: 200px;
+        display: none;
+        border-radius: 0 0 0 8px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        z-index: 1000;
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+
+      .nav-links li a {
+        padding: 1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.2);
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .nav {
+        gap: 0.5rem;
+      }
+    }
+
+    /* Smaller mobile screens: adjust hero text */
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .product-grid,
+      .category-grid,
+      .testimonial-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .testimonial-card img {
+        position: static;
+        margin: 1rem auto 0;
+        display: block;
+      }
+    }
+
+    /* ===== CSS END ===== */
+  </style>
+</head>
+<body>
+
+  <header class="header container">
+    <div class="logo">ShopPro</div>
+    
+    <nav class="nav" aria-label="Primary navigation">
+      <button class="menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-navigation">
+        <i class="bi bi-list"></i>
+      </button>
+
+      <ul class="nav-links" id="primary-navigation">
+        <li><a href="#" class="active">Home</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <button id="darkModeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <i class="bi bi-moon"></i>
+      </button>
+    </nav>
+  </header>
+
+  <section class="hero container">
+    <h1>Welcome to ShopPro</h1>
+    <p>Your one-stop shop for everything awesome — from gadgets to gifts!</p>
+    <button class="btn">Shop Now</button>
+  </section>
+
+  <section id="products" class="products container">
+    <h2 class="section-title">Featured Products</h2>
+    <div class="product-grid">
+      <div class="product-card">
+        <img src="https://via.placeholder.com/300x200?text=Product+1" alt="Product 1" />
+        <h3>Product One</h3>
+        <p>$29.99</p>
+        <button class="btn small">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <img src="https://via.placeholder.com/300x200?text=Product+2" alt="Product 2" />
+        <h3>Product Two</h3>
+        <p>$39.99</p>
+        <button class="btn small">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <img src="https://via.placeholder.com/300x200?text=Product+3" alt="Product 3" />
+        <h3>Product Three</h3>
+        <p>$49.99</p>
+        <button class="btn small">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="categories" class="categories container">
+    <h2 class="section-title">Shop by Category</h2>
+    <div class="category-grid">
+      <div class="category-card"><a href="#">Electronics</a></div>
+      <div class="category-card"><a href="#">Home & Garden</a></div>
+      <div class="category-card"><a href="#">Fashion</a></div>
+      <div class="category-card"><a href="#">Toys</a></div>
+    </div>
+  </section>
+
+  <section id="testimonials" class="testimonials container">
+    <h2>What Our Customers Say</h2>
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <p>"Love the products and fast shipping!"</p>
+        <h4>Jane D.</h4>
+        <img src="https://i.pravatar.cc/60?img=3" alt="Jane D." />
+      </div>
+      <div class="testimonial-card">
+        <p>"Amazing customer service and quality."</p>
+        <h4>Mark S.</h4>
+        <img src="https://i.pravatar.cc/60?img=5" alt="Mark S." />
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact container">
+    <h2>Get in Touch</h2>
+    <p>Questions? Feedback? We'd love to hear from you.</p>
+    <a href="mailto:support@shoppro.com" class="btn">Email Us</a>
+  </section>
+
+  <section class="newsletter container">
+    <h2>Subscribe to our Newsletter</h2>
+    <form class="newsletter-form" action="#" method="post" onsubmit="return false;">
+      <input type="email" name="email" placeholder="Your email address" required />
+      <button type="submit"><a href="">Subscribe</a></button>
+    </form>
+  </section>
+
+  <footer class="footer container">
+    <p>&copy; 2025 ShopPro. All rights reserved.</p>
+    <div class="social-icons">
+      <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+      <a href="#" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
+      <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+    </div>
+  </footer>
+
+  <script>
+    // ===== JS START =====
+
+    // Toggle hamburger menu
+    const menuBtn = document.querySelector('.menu-btn');
+    const navLinks = document.querySelector('.nav-links');
+
+    menuBtn.addEventListener('click', () => {
+      const isShown = navLinks.classList.toggle('show');
+      menuBtn.setAttribute('aria-expanded', isShown);
+    });
+
+    // Toggle dark mode
+    const darkModeToggle = document.getElementById('darkModeToggle');
+    const body = document.body;
+
+    // Check for saved mode in localStorage
+    if (localStorage.getItem('dark-mode') === 'enabled') {
+      body.classList.add('dark-mode');
+      darkModeToggle.innerHTML = '<i class="bi bi-sun"></i>';
+    }
+
+    darkModeToggle.addEventListener('click', () => {
+      body.classList.toggle('dark-mode');
+
+      if (body.classList.contains('dark-mode')) {
+        localStorage.setItem('dark-mode', 'enabled');
+        darkModeToggle.innerHTML = '<i class="bi bi-sun"></i>';
+      } else {
+        localStorage.setItem('dark-mode', 'disabled');
+        darkModeToggle.innerHTML = '<i class="bi bi-moon"></i>';
+      }
+    });
+
+    // ===== JS END =====
+  </script>
+</body>
+</html>
